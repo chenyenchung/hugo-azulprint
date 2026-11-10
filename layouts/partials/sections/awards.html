@@ -21,10 +21,11 @@
           {{ with $a.org }}<div class="org">{{ . }}</div>{{ end }}
           {{ with $a.alt_text }}<div class="desc">{{ . }}</div>{{ end }}
         </div>
-        <span class="kind kind--{{ $a.category | default "award" }}">{{ $a.category | default "award" }}</span>
+        {{- $cat := $a.category | default "award" -}}
+        <span class="kind kind--{{ $cat }}">{{ (partial "azulprint/t.html" (printf "award_category_%s" $cat)) | default $cat }}</span>
       </div>
     {{ end }}
   </div>
-  <p class="awards-more"><a href="{{ $section.RelPermalink }}">all awards →</a></p>
+  <p class="awards-more"><a href="{{ $section.RelPermalink }}">{{ partial "azulprint/t.html" "awards_see_all" }} →</a></p>
 </section>
 {{- end -}}

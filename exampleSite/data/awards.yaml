@@ -5,29 +5,31 @@
 #   - category:    "award" | "funding" — drives the chip styling (optional)
 #   - featured:    true → eligible for the homepage section (top-k newest shown)
 #   - alt_text:    optional one-line note rendered under the org on cards
+#   - tags:        optional list of tag slugs; lists the entry on /tags/<tag>/
 #
-# scripts/build-awards.py writes one Hugo page per entry under
-# content/awards/<slug>/ with build.render = never and build.list = local —
-# the page exists in .Pages for the /awards/ list template but produces
-# no standalone HTML. Run `python scripts/build-awards.py` after editing.
+# The theme turns this file into pages at build time (a Hugo content adapter),
+# so edits show up on the next `hugo` / `hugo server` run. No script needed.
 
 - title: "Nobel Prize in Physiology or Medicine"
   year: 1983
   org: "Nobel Foundation"
   category: "award"
   featured: true
+  tags: [transposable-elements, genome-response]
 
 - title: "MacArthur Fellowship"
   year: 1981
   org: "MacArthur Foundation"
   category: "funding"
   featured: true
+  tags: [transposable-elements, method]
 
 - title: "Albert Lasker Basic Medical Research Award"
   year: 1981
   org: "Lasker Foundation"
   category: "award"
   featured: true
+  tags: [transposable-elements]
 
 - title: "National Medal of Science"
   year: 1970

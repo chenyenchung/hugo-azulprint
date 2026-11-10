@@ -1,24 +1,51 @@
-# hugo-azulprint theme — English UI strings.
-# Override in your site by adding i18n/<lang>.yaml.
+# hugo-azulprint theme — English UI strings. This file is the only place the
+# theme's visible wording lives; templates never hard-code labels.
+#
+# To reword or translate: add i18n/<lang>.yaml to your site (e.g. en.yaml to
+# reword in English, de.yaml with `locale: de` to translate) and override just
+# the keys you want. Any key you leave out falls back to the English below.
 
-# Section default labels (used when entry/page front-matter doesn't override).
+# Section headings (used when neither the section entry nor the page sets `label`).
 section_about:           "About"
 section_research:        "Research interests"
 section_publications:    "Publications"
 section_awards:          "Awards & funding"
 section_posts:           "Notes & writing"
 section_contact:         "Contact"
+section_skills:          "Methods & tools"
 
-# Section chrome
-contact_email_label:     "Email"
-contact_elsewhere_label: "Elsewhere"
+# Nav link text for sections (override per entry with `nav: "Text"`).
+nav_about:               "About"
+nav_research:            "Research"
+nav_skills:              "Skills"
+nav_publications:        "Publications"
+nav_awards:              "Awards"
+nav_posts:               "Notes"
+nav_contact:             "Contact"
+nav_menu_label:          "Menu"                 # screen-reader label of the mobile menu button
+
+# Hero
+hero_portrait_alt:       "Portrait of {{ . }}"  # screen-reader text; {{ . }} = your name
+hero_scholar_link:       "scholar"
+hero_cv_link:            "cv.pdf"
+
+# Homepage "see everything" links (the template adds the " →")
+pubs_see_all:            "all publications"
+awards_see_all:          "all awards"
+contact_see_all:         "more ways to reach me"   # a contact page's `moreLabel` overrides it
 posts_read_more:         "read →"
 
-# Publications block
-pubs_auto_blurb:         "auto · synced nightly"
-pubs_source_default:     "Google Scholar"
-pubs_open_profile:       "open profile →"
-pubs_cited_by:           "cited by {{ . }}"
+# Award chips: award_category_<category>. Categories without a key show as written.
+award_category_award:    "award"
+award_category_funding:  "funding"
+
+# Contact
+contact_email_label:     "Email"
+
+# Tag pages
+term_posts_label:        "Posts"
+term_publications_label: "Publications"
+term_awards_label:       "Awards"
 
 # Footer
 footer_last_updated:     "last updated · {{ . }}"

@@ -1,13 +1,29 @@
 <header class="topnav">
   <a class="brand" href="{{ .Site.Home.RelPermalink }}" style="border:0;">{{ .Site.Title }}</a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="{{ partial "azulprint/t.html" "nav_menu_label" }}">
     <span class="nav-toggle-bar"></span>
     <span class="nav-toggle-bar"></span>
     <span class="nav-toggle-bar"></span>
   </button>
   <nav id="primary-nav">
-    {{- range .Site.Menus.main }}
-      <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+    {{- /* 1. One link per homepage section (see params.sections: nav / navURL). */ -}}
+    {{- $sections := partialCached "azulprint/sections.html" site.Home -}}
+    {{- $seen := slice -}}
+    {{- $ids := slice -}}
+    {{- range $sections -}}
+      {{- $ids = $ids | append .id -}}
+      {{- if .nav -}}
+        {{- $seen = $seen | append (strings.TrimSuffix "/" .navURL) }}
+      <a href="{{ .navURL | relURL }}"{{ partial "azulprint/link-attrs.html" (dict "url" .navURL) }}>{{ .navLabel }}</a>
+      {{- end -}}
+    {{- end -}}
+    {{- /* 2. Extra links from menu.main (CV, external profiles…), after the sections. */ -}}
+    {{- range .Site.Menus.main -}}
+      {{- if in $seen (strings.TrimSuffix "/" .URL) -}}{{- continue -}}{{- end -}}
+      {{- if and (strings.HasPrefix .URL "/#") (not (in $ids (strings.TrimPrefix "/#" .URL))) -}}
+        {{- warnidf "azulprint-nav-anchor" "hugo-azulprint: menu entry %q links to %s, but no visible homepage section has that id" .Name .URL -}}
+      {{- end }}
+      <a href="{{ .URL | relURL }}"{{ partial "azulprint/link-attrs.html" (dict "url" .URL) }}>{{ .Name }}</a>
     {{- end }}
     {{- partial "nav-custom.html" . -}}
   </nav>

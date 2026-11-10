@@ -1,0 +1,50 @@
+{{- /*
+  Awards content adapter (Hugo >= 0.126).
+
+  Turns each entry of the site's data/awards.yaml into a page in the
+  `awards` section at build time, so there is no script to run and nothing
+  generated to commit. Pages are `render: never` / `list: local`: they feed
+  the homepage section, /awards/, and tag pages, but emit no HTML of their own.
+
+  Entry keys: title (required), year (required), org, category
+  ("award" | "funding"), featured, alt_text, tags.
+
+  Sites without data/awards.yaml get no award pages. To customize, copy this
+  file to content/awards/_content.gotmpl in your site (yours wins).
+*/ -}}
+{{- with hugo.Data.awards -}}
+  {{- if not (reflect.IsSlice .) -}}
+    {{- errorf "hugo-azulprint: data/awards.yaml must be a list of entries" -}}
+  {{- end -}}
+  {{- range $i, $e := . -}}
+    {{- $title := trim (string ($e.title | default "")) " " -}}
+    {{- if not $title -}}
+      {{- errorf "hugo-azulprint: data/awards.yaml entry #%d has no title: %v" (add $i 1) $e -}}
+    {{- end -}}
+    {{- if not $e.year -}}
+      {{- errorf "hugo-azulprint: data/awards.yaml entry %q has no year" $title -}}
+    {{- end -}}
+
+    {{- $params := dict
+        "year"     $e.year
+        "featured" (eq $e.featured true)
+        "org"      $e.org
+        "category" $e.category
+        "alt_text" $e.alt_text -}}
+    {{- with $e.tags -}}
+      {{- $params = merge $params (dict "tags" (cond (reflect.IsSlice .) . (slice .))) -}}
+    {{- end -}}
+
+    {{- $page := dict
+        "kind"   "page"
+        "path"   (printf "%v-%s" $e.year (anchorize $title))
+        "title"  $title
+        "params" $params
+        "build"  (dict "render" "never" "list" "local") -}}
+    {{- /* Chronological sort key: first four-digit run in `year` ("2019–2022" → 2019). */ -}}
+    {{- with findRE `\d{4}` (string $e.year) 1 -}}
+      {{- $page = merge $page (dict "dates" (dict "date" (time.AsTime (printf "%s-01-01" (index . 0))))) -}}
+    {{- end -}}
+    {{- $.AddPage $page -}}
+  {{- end -}}
+{{- end -}}

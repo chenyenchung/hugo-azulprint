@@ -5,7 +5,7 @@
 */ -}}
 {{- $pages := .pages.ByDate.Reverse -}}
 <div class="awards-timeline">
-  {{ range ($pages.GroupByParamDate "date" "2006") }}
+  {{ range ($pages.GroupByDate "2006") }}
     <div class="yr-group">
       <div class="yr">{{ .Key }}</div>
       <div class="awards">
@@ -17,7 +17,8 @@
               {{ with $a.org }}<div class="org">{{ . }}</div>{{ end }}
               {{ with $a.alt_text }}<div class="desc">{{ . }}</div>{{ end }}
             </div>
-            <span class="kind kind--{{ $a.category | default "award" }}">{{ $a.category | default "award" }}</span>
+            {{- $cat := $a.category | default "award" -}}
+            <span class="kind kind--{{ $cat }}">{{ (partial "azulprint/t.html" (printf "award_category_%s" $cat)) | default $cat }}</span>
           </div>
         {{ end }}
       </div>

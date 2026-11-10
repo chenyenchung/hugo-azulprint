@@ -7,8 +7,9 @@
   {{- partial "body-start.html" . -}}
   <div class="page">
     {{- $bp := .Site.Params.blueprint | default dict -}}
-    <span class="coord-tl">{{ $bp.coordTL | default "N·42.34° / W·71.10°" }}</span>
-    <span class="coord-br">{{ $bp.coordBR | default "sheet·A.01 / rev·2.0" }}</span>
+    {{- /* Corner labels are opt-in: unset or "" shows nothing. */ -}}
+    {{ with $bp.coordTL }}<span class="coord-tl">{{ . }}</span>{{ end }}
+    {{ with $bp.coordBR }}<span class="coord-br">{{ . }}</span>{{ end }}
     {{- partial "nav.html" . -}}
     {{- block "main" . }}{{ end }}
     {{- partial "footer.html" . -}}

@@ -12,7 +12,7 @@
 
 <section class="sec sec--term">
   <div class="sec-hd">
-    <span class="num">§</span>
+    {{ if ne site.Params.sectionNumbers false }}<span class="num">§</span>{{ end }}
     <span class="label">{{ .Title }}</span>
     <span class="rule"></span>
   </div>
@@ -22,8 +22,8 @@
 {{ if $posts }}
 <section class="sec sec--posts">
   <div class="sec-hd">
-    <span class="num">§</span>
-    <span class="label">{{ i18n "term_posts_label" | default "Posts" }}</span>
+    {{ if ne site.Params.sectionNumbers false }}<span class="num">§</span>{{ end }}
+    <span class="label">{{ partial "azulprint/t.html" "term_posts_label" }}</span>
     <span class="rule"></span>
   </div>
   {{ partial "post-list.html" (dict "pages" $posts) }}
@@ -33,8 +33,8 @@
 {{ if $pubs }}
 <section class="sec sec--pubs-timeline">
   <div class="sec-hd">
-    <span class="num">§</span>
-    <span class="label">{{ i18n "term_publications_label" | default "Publications" }}</span>
+    {{ if ne site.Params.sectionNumbers false }}<span class="num">§</span>{{ end }}
+    <span class="label">{{ partial "azulprint/t.html" "term_publications_label" }}</span>
     <span class="rule"></span>
   </div>
   {{ partial "publications/timeline.html" (dict "pages" $pubs) }}
@@ -44,8 +44,8 @@
 {{ if $awards }}
 <section class="sec sec--awards-timeline">
   <div class="sec-hd">
-    <span class="num">§</span>
-    <span class="label">{{ i18n "term_awards_label" | default "Awards" }}</span>
+    {{ if ne site.Params.sectionNumbers false }}<span class="num">§</span>{{ end }}
+    <span class="label">{{ partial "azulprint/t.html" "term_awards_label" }}</span>
     <span class="rule"></span>
   </div>
   {{ partial "awards/timeline.html" (dict "pages" $awards) }}

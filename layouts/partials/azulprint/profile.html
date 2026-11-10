@@ -1,0 +1,41 @@
+{{- /*
+  Who the site is about. Reads data/profile.yaml (content: changes as your
+  career does) and falls back to the equivalent hugo.yaml `params.*` keys for
+  sites configured the older way.
+
+  Call as: partialCached "azulprint/profile.html" site
+
+  Returns a dict:
+    name           data: name            ← params.author  ← site title
+    description    data: description     ← params.description
+    email          data: email           ← params.email
+    scholar        data: scholar         ← params.scholar
+    cv             data: cv              ← params.cv
+    portrait       data: portrait        ← params.portrait
+    ogImage        data: ogImage         ← params.ogImage ← portrait
+    authorAliases  data: authorAliases   ← params.publications.authorAliases
+*/ -}}
+{{- $d := index hugo.Data "profile" | default dict -}}
+{{- $p := site.Params -}}
+{{- $pubs := $p.publications | default dict -}}
+{{- $legacy := dict
+    "name"          $p.author
+    "description"   $p.description
+    "email"         $p.email
+    "scholar"       $p.scholar
+    "cv"            $p.cv
+    "portrait"      $p.portrait
+    "ogImage"       $p.ogImage
+    "authorAliases" $pubs.authorAliases -}}
+{{- $out := dict -}}
+{{- range $key, $old := $legacy -}}
+  {{- $new := index $d $key -}}
+  {{- if and $new $old (ne (jsonify $new) (jsonify $old)) -}}
+    {{- warnidf "azulprint-profile-dup" "hugo-azulprint: %q is set in both data/profile.yaml and hugo.yaml params; using data/profile.yaml" $key -}}
+  {{- end -}}
+  {{- $out = merge $out (dict $key ($new | default $old)) -}}
+{{- end -}}
+{{- if not $out.name -}}{{- $out = merge $out (dict "name" site.Title) -}}{{- end -}}
+{{- if not $out.ogImage -}}{{- $out = merge $out (dict "ogImage" $out.portrait) -}}{{- end -}}
+{{- if not $out.authorAliases -}}{{- $out = merge $out (dict "authorAliases" slice) -}}{{- end -}}
+{{- return $out -}}

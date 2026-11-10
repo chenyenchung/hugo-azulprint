@@ -4,20 +4,18 @@ baseURL: "https://barbaramcclintock.example/"
 locale: "en-us"
 theme: "hugo-azulprint"
 
-# Theme params — these drive the design
+# Theme params — these drive the design. Who the site is about (name, email,
+# links, portrait…) lives in data/profile.yaml, not here.
 params:
-  author: "Hugo Azulprint"
-  email: "you@example.org"
-  scholar: "https://scholar.google.com/citations?user=PLACEHOLDER"
-  cv: "/cv.pdf"
-  # portrait: "/portrait.jpg"   # optional; falls back to initials
 
   # Visual knobs
   palette: "clinical"      # clinical | frost | frost-max | glacier
   density: "regular"       # compact | regular | airy
   # accent: "#2a6486"      # optional one-color override for the chosen palette
 
-  # Homepage composition. Reorder, hide (`hidden: true`), or duplicate entries.
+  # Homepage composition AND the top nav. Reorder, hide (`hidden: true`), or
+  # duplicate entries. Each visible section gets a nav link (`nav: false` to
+  # leave it out, `nav: "Text"` to rename, `navURL` to link elsewhere).
   # Add a new kind by dropping layouts/partials/sections/<kind>.html in your site
   # and adding an entry here. If unset, defaults from data/azulprint_defaults.yaml apply.
   sections:
@@ -26,7 +24,7 @@ params:
     - { kind: research,     id: research,     page: "research" }
     - { kind: publications, id: publications, page: "publications", label: "Featured publications" }
     - { kind: awards,       id: awards,       page: "awards",       label: "Featured awards" }
-    - { kind: posts,        id: posts,        section: "posts" }
+    - { kind: posts,        id: posts,        section: "posts",        navURL: "/posts/" }
     - { kind: contact,      id: contact,      page: "contact" }
 
   # Limit homepage post cards (the full archive is at /posts/).
@@ -39,23 +37,17 @@ params:
     postCard:   "02 Jan 2006"
     footer:     "02 Jan 2006"
 
-  # Publications block. The source of truth is data/publications.yaml (DOI list).
-  # `scripts/build-publications.py` fetches CrossRef metadata and writes one
-  # non-rendered Hugo page per DOI under content/publications/.
+  # Publications block. The source of truth is data/publications.yaml (DOI list);
+  # run `python themes/hugo-azulprint/scripts/build-publications.py` after editing it.
   publications:
     featuredCount: 3                # max featured entries shown in the homepage section
-    authorAliases:                  # any author string matching one of these is bolded
-      - "McClintock, B."
-      - "McClintock B"
-      - "Barbara McClintock"
 
-  # Awards block. The source of truth is data/awards.yaml (entry list).
-  # `scripts/build-awards.py` writes one non-rendered Hugo page per entry
-  # under content/awards/.
+  # Awards block. The source of truth is data/awards.yaml; the theme reads it
+  # directly at build time.
   awards:
     featuredCount: 3                # max featured entries shown in the homepage section
 
-  # Blueprint chrome — coordinate labels at the page corners.
+  # Blueprint chrome — optional labels at the page corners (unset = hidden).
   blueprint:
     coordTL: "N·40.51° / W·73.28°"
     coordBR: "sheet·B.01 / rev·3.1"
@@ -69,12 +61,8 @@ params:
   rss:
     enabled: true
 
-# Top-bar nav
-menu:
-  main:
-    - { name: "About",        url: "/#about",        weight: 10 }
-    - { name: "Research",     url: "/#research",     weight: 20 }
-    - { name: "Publications", url: "/#publications", weight: 30 }
-    - { name: "Awards",       url: "/#awards",       weight: 40 }
-    - { name: "Notes",        url: "/posts/",        weight: 50 }
-    - { name: "Contact",      url: "/#contact",      weight: 60 }
+# Top-bar nav: section links come from params.sections automatically.
+# menu.main adds extra links after them, e.g.:
+# menu:
+#   main:
+#     - { name: "CV", url: "/cv.pdf", weight: 10 }

@@ -6,5 +6,5 @@ sections:
   - { kind: research,     id: research,     page: "research" }
   - { kind: publications, id: publications, page: "publications" }
   - { kind: awards,       id: awards,       page: "awards" }
-  - { kind: posts,        id: posts,        section: "posts" }
+  - { kind: posts,        id: posts,        section: "posts",        navURL: "/posts/" }
   - { kind: contact,      id: contact,      page: "contact" }

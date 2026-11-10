@@ -10,10 +10,10 @@
   <div class="posts">
     {{ range $posts }}
     <a class="post-card" href="{{ .RelPermalink }}">
-      <div class="date">{{ .Date.Format $dateFmt }}</div>
+      <div class="date">{{ time.Format $dateFmt .Date }}</div>
       <h4>{{ .Title }}</h4>
       <p>{{ .Summary | plainify | truncate 180 }}</p>
-      <span class="arrow">{{ i18n "posts_read_more" | default "read →" }}</span>
+      <span class="arrow">{{ partial "azulprint/t.html" "posts_read_more" }}</span>
     </a>
     {{ end }}
   </div>

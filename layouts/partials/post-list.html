@@ -8,7 +8,7 @@
 <div class="post-list">
   {{ range $pages }}
   <div class="post-list-item">
-    <div class="date">{{ .Date.Format $dateFmt }}</div>
+    <div class="date">{{ time.Format $dateFmt .Date }}</div>
     <div>
       <a href="{{ .RelPermalink }}"><h3>{{ .Title }}</h3></a>
       <div class="ex">{{ .Summary | plainify | truncate 240 }}</div>

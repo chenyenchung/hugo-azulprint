@@ -1,0 +1,14 @@
+# Theme-level Hugo config (merged into every site that uses the theme).
+#
+# Declaring mounts replaces Hugo's defaults for this theme, so the standard
+# folders are listed explicitly. The one addition exposes i18n/en.yaml to
+# templates as a resource, so partials/azulprint/t.html can fall back to the
+# theme's English strings for any key a site's language doesn't translate.
+module:
+  mounts:
+    - { source: layouts,    target: layouts }
+    - { source: assets,     target: assets }
+    - { source: content,    target: content }
+    - { source: data,       target: data }
+    - { source: i18n,       target: i18n }
+    - { source: i18n,       target: assets/azulprint/i18n }

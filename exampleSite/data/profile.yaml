@@ -1,0 +1,18 @@
+# Who this site is about. This is content, not configuration: it changes as
+# your career does, so it lives here rather than in hugo.yaml.
+# Used by the hero, the contact section, page metadata, and the footer.
+
+name: "Barbara McClintock, PhD"         # full name (+ degree); portrait initials fall back to it
+description: "Barbara McClintock is a cytogeneticist at Cold Spring Harbor Laboratory studying controlling elements in maize."
+                                        # homepage <meta name="description"> and link previews
+email: "you@example.org"                # shown in the hero and contact section
+scholar: "https://scholar.google.com/citations?user=PLACEHOLDER"
+cv: "/cv.pdf"                           # file under static/
+# portrait: "/portrait.jpg"             # file under static/; initials are shown when unset
+# ogImage: "/og.png"                    # link-preview image; defaults to portrait
+
+# Your name as it appears in author lists; matches are bolded on publications.
+authorAliases:
+  - "McClintock, B."
+  - "McClintock B"
+  - "Barbara McClintock"

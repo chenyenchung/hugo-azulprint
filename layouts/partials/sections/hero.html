@@ -1,9 +1,10 @@
 {{- $site := .Site -}}
 {{- $page := .page -}}
-{{- $author := $site.Params.author | default $site.Title -}}
+{{- $me := partialCached "azulprint/profile.html" site -}}
+{{- $author := $me.name -}}
 <section class="sec sec--hero hero" id="{{ .id | default "hero" }}">
-  {{ if $site.Params.portrait }}
-    <div class="portrait" style="background-image:url('{{ $site.Params.portrait | strings.TrimPrefix "/" | absURL }}');" aria-hidden="true"></div>
+  {{ if $me.portrait }}
+    <div class="portrait" role="img" aria-label="{{ partial "azulprint/t.html" (dict "key" "hero_portrait_alt" "arg" $author) }}" style="background-image:url('{{ $me.portrait | strings.TrimPrefix "/" | relURL }}');"></div>
   {{ else }}
     <div class="portrait" aria-hidden="true">{{ substr $author 0 1 }}{{ substr (index (split $author " ") 1 | default "") 0 1 }}</div>
   {{ end }}
@@ -15,9 +16,9 @@
     </div>
     {{ end }}
     <div class="links">
-      {{ with $site.Params.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
-      {{ with $site.Params.scholar }}<span class="sep">/</span><a href="{{ . }}" target="_blank" rel="noopener">scholar</a>{{ end }}
-      {{ with $site.Params.cv }}<span class="sep">/</span><a href="{{ . | strings.TrimPrefix "/" | absURL }}">cv.pdf</a>{{ end }}
+      {{ with $me.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+      {{ with $me.scholar }}<span class="sep">/</span><a href="{{ . }}"{{ partial "azulprint/link-attrs.html" (dict "url" .) }}>{{ partial "azulprint/t.html" "hero_scholar_link" }}</a>{{ end }}
+      {{ with $me.cv }}<span class="sep">/</span><a href="{{ . | strings.TrimPrefix "/" | relURL }}">{{ partial "azulprint/t.html" "hero_cv_link" }}</a>{{ end }}
     </div>
   </div>
 </section>

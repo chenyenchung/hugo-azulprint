@@ -1,7 +1,7 @@
 {{- $site := .Site -}}
 {{- $cfg := $site.Params.publications | default dict -}}
 {{- $k := $cfg.featuredCount | default 3 -}}
-{{- $aliases := $cfg.authorAliases | default slice -}}
+{{- $aliases := (partialCached "azulprint/profile.html" site).authorAliases -}}
 {{- $section := $site.GetPage "publications" -}}
 {{- $featured := slice -}}
 {{- with $section -}}
@@ -18,7 +18,7 @@
       <div class="pub">
         <div class="yr">{{ $p.year }}</div>
         <div>
-          <a class="ttl" href="{{ $p.doi_url }}"{{ if $site.Params.linkExternalNewTab }} target="_blank" rel="noopener"{{ end }}>{{ .Title }}</a>
+          <a class="ttl" href="{{ $p.doi_url }}"{{ partial "azulprint/link-attrs.html" (dict "url" $p.doi_url) }}>{{ .Title }}</a>
           <div class="au">{{ partial "publications/authors.html" (dict "authors" $p.authors "aliases" $aliases) }}</div>
           <div class="vn">{{ $p.venue }}</div>
           {{ with $p.alt_text }}<div class="desc">{{ . }}</div>{{ end }}
@@ -26,6 +26,6 @@
       </div>
     {{ end }}
   </div>
-  <p class="pubs-more"><a href="{{ $section.RelPermalink }}">all publications →</a></p>
+  <p class="pubs-more"><a href="{{ $section.RelPermalink }}">{{ partial "azulprint/t.html" "pubs_see_all" }} →</a></p>
 </section>
 {{- end -}}

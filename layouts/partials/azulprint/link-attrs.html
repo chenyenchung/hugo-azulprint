@@ -1,0 +1,25 @@
+{{- /*
+  The one rule for opening links in a new tab, used by every link the theme
+  renders (Markdown links, hero, publications, contact, nav).
+
+  A link opens in a new tab when it is external AND `params.linkExternalNewTab`
+  is not false (default: true).
+    external = absolute http(s) URL pointing at another host than baseURL,
+               unless the caller passes an explicit `external` (true/false),
+               e.g. a contact item's `external:` key.
+
+  Input:  dict "url" <string> ["external" <bool>]
+  Output: safe attribute string (` target="_blank" rel="noopener"` or empty).
+*/ -}}
+{{- $external := false -}}
+{{- if isset . "external" -}}
+  {{- $external = .external -}}
+{{- else -}}
+  {{- $u := urls.Parse (string (.url | default "")) -}}
+  {{- $external = and (in (slice "http" "https") $u.Scheme) (ne $u.Host (urls.Parse site.BaseURL).Host) -}}
+{{- end -}}
+{{- $out := "" -}}
+{{- if and $external (ne site.Params.linkExternalNewTab false) -}}
+  {{- $out = ` target="_blank" rel="noopener"` -}}
+{{- end -}}
+{{- return (safeHTMLAttr $out) -}}

@@ -1,0 +1,107 @@
+{{- /*
+  Resolves params.sections (or the theme defaults) into the list of homepage
+  sections that actually have something to show. Shared by the homepage
+  (layouts/index.html) and the top nav, so the two can never disagree.
+
+  Call as: partialCached "azulprint/sections.html" site.Home
+
+  Each returned entry: kind, id, num, label, html (rendered section),
+  nav (bool), navLabel, navURL.
+
+  A section whose renderer outputs nothing (e.g. no featured awards yet) is
+  dropped: it takes no § number and gets no nav link.
+*/ -}}
+{{- $site := site -}}
+{{- $ctx := . -}}
+{{- $sections := $site.Params.sections -}}
+{{- if not $sections -}}
+  {{- with (index hugo.Data "azulprint_defaults") -}}
+    {{- $sections = .sections -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $numbered := ne $site.Params.sectionNumbers false -}}
+{{- $counter := 0 -}}
+{{- $out := slice -}}
+{{- range $sections -}}
+  {{- if .hidden -}}{{- continue -}}{{- end -}}
+  {{- $kind := .kind -}}
+  {{- if not $kind -}}
+    {{- errorf "hugo-azulprint: section entry is missing 'kind' (entry: %v)" . -}}
+    {{- continue -}}
+  {{- end -}}
+  {{- $tpl := printf "sections/%s.html" $kind -}}
+  {{- if not (templates.Exists (printf "partials/%s" $tpl)) -}}
+    {{- errorf "hugo-azulprint: no renderer found for section kind %q — create layouts/partials/sections/%s.html" $kind $kind -}}
+    {{- continue -}}
+  {{- end -}}
+  {{- $id := .id | default $kind -}}
+
+  {{- /* Resolve content page / data. */ -}}
+  {{- $page := false -}}
+  {{- with .page -}}{{- $page = $site.GetPage . -}}{{- end -}}
+  {{- $data := false -}}
+  {{- with .data -}}{{- $data = index hugo.Data . -}}{{- end -}}
+
+  {{- /* Label precedence: entry → page front-matter → i18n key → humanized kind. */ -}}
+  {{- $label := "" -}}
+  {{- with .label -}}{{- $label = . -}}{{- end -}}
+  {{- if and (not $label) $page -}}
+    {{- with $page.Params.label -}}{{- $label = . -}}{{- end -}}
+  {{- end -}}
+  {{- if not $label -}}{{- $label = partial "azulprint/t.html" (printf "section_%s" $kind) -}}{{- end -}}
+  {{- if not $label -}}{{- $label = humanize $kind -}}{{- end -}}
+
+  {{- $entryCtx := dict
+      "kind"    $kind
+      "id"      $id
+      "num"     ""
+      "label"   $label
+      "page"    $page
+      "section" (.section | default "")
+      "data"    $data
+      "params"  .
+      "Site"    $site
+      "ctx"     $ctx -}}
+
+  {{- /* Render once to see whether the section has anything to show. */ -}}
+  {{- $html := partial $tpl $entryCtx -}}
+  {{- if not (trim (string $html) " \t\r\n") -}}{{- continue -}}{{- end -}}
+
+  {{- /* Numbering: explicit num wins; otherwise auto-increment unless unnumbered. */ -}}
+  {{- $num := "" -}}
+  {{- if .num -}}
+    {{- $num = .num -}}
+  {{- else if and $numbered (not .unnumbered) -}}
+    {{- $counter = add $counter 1 -}}
+    {{- $num = $counter -}}
+  {{- end -}}
+  {{- if $num -}}
+    {{- $html = partial $tpl (merge $entryCtx (dict "num" $num)) -}}
+  {{- end -}}
+
+  {{- /* Nav: on by default except for the hero. `nav: false` hides,
+         `nav: "Text"` relabels, `navURL` retargets (e.g. "/publications/"). */ -}}
+  {{- $inNav := ne $kind "hero" -}}
+  {{- $navLabel := "" -}}
+  {{- if isset . "nav" -}}
+    {{- if eq (printf "%T" .nav) "string" -}}
+      {{- $inNav = true -}}{{- $navLabel = .nav -}}
+    {{- else -}}
+      {{- $inNav = .nav -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $navLabel -}}{{- $navLabel = partial "azulprint/t.html" (printf "nav_%s" $kind) -}}{{- end -}}
+  {{- if not $navLabel -}}{{- $navLabel = humanize $kind -}}{{- end -}}
+
+  {{- $out = $out | append (dict
+      "kind"     $kind
+      "id"       $id
+      "num"      $num
+      "label"    $label
+      "html"     $html
+      "nav"      $inNav
+      "navLabel" $navLabel
+      "navURL"   (.navURL | default (printf "/#%s" $id))) -}}
+{{- end -}}
+{{- return $out -}}

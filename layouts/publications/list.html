@@ -1,7 +1,7 @@
 {{ define "main" }}
 <section class="sec sec--pubs-timeline">
   <div class="sec-hd">
-    <span class="num">§</span>
+    {{ if ne site.Params.sectionNumbers false }}<span class="num">§</span>{{ end }}
     <span class="label">{{ .Title }}</span>
     <span class="rule"></span>
   </div>

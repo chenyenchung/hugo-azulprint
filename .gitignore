@@ -1,0 +1,3 @@
+# Local symlink used to preview exampleSite (CI creates its own).
+/exampleSite/themes/
+__pycache__/

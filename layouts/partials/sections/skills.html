@@ -1,0 +1,22 @@
+{{- /*
+  Methods & tools: labelled groups of chips. Reads Params.groups from the
+  section's page (e.g. content/skills.md):
+    groups:
+      - { label: "Genomics", items: ["single-cell RNA-seq", "ATAC-seq"] }
+  The page body, if any, renders as a short intro above the groups.
+*/ -}}
+{{- $page := .page -}}
+{{- if and $page $page.Params.groups -}}
+<section class="sec sec--skills" id="{{ .id | default "skills" }}">
+  {{ partial "sections/_header.html" . }}
+  {{ with $page.Content }}<div class="skills-intro">{{ . }}</div>{{ end }}
+  <div class="skills">
+    {{ range $page.Params.groups }}
+    <div class="grp">
+      <div class="lbl">{{ .label }}</div>
+      <div class="items">{{ range .items }}<span class="tag">{{ . }}</span>{{ end }}</div>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{- end -}}

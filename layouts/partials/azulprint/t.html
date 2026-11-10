@@ -1,0 +1,32 @@
+{{- /*
+  Translate a UI string. The theme's i18n/en.yaml is the single source of
+  English text: no template hard-codes a label.
+
+  Looks up the key in the site's language; if that language has no
+  translation for it, falls back to the theme's English string (so a site
+  with `locale: de` and only a partial i18n/de.yaml never shows blanks).
+
+  Input:  "key"                         or
+          dict "key" "…" "arg" <value>  (for strings using {{ . }})
+  Output: the string ("" if the key exists nowhere).
+*/ -}}
+{{- $key := . -}}
+{{- $arg := "" -}}
+{{- if reflect.IsMap . -}}
+  {{- $key = .key -}}
+  {{- $arg = .arg | default "" -}}
+{{- end -}}
+{{- $s := "" -}}
+{{- if reflect.IsMap . -}}
+  {{- $s = i18n $key $arg -}}
+{{- else -}}
+  {{- $s = i18n $key -}}
+{{- end -}}
+{{- if not $s -}}
+  {{- with resources.Get "azulprint/i18n/en.yaml" -}}
+    {{- with index (. | transform.Unmarshal) $key -}}
+      {{- $s = replace (string .) "{{ . }}" (string $arg) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $s -}}

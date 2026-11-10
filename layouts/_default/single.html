@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- $dateFmt := .Site.Params.dateFormats.postSingle | default "January 2, 2006" -}}
 <article class="post-single">
-  <div class="meta">{{ .Date.Format $dateFmt }}{{ with .Params.tags }}
+  <div class="meta">{{ time.Format $dateFmt .Date }}{{ with .Params.tags }}
     {{- range $t := . -}}
       {{ " · " -}}
       {{ $tp := site.GetPage (printf "/tags/%s" $t) -}}

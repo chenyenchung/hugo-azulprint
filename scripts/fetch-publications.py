@@ -10,14 +10,14 @@ script enumerates the author's works, resolves each to a DOI, and prints
     featured: false
     description: "<work title>"
 
-Downstream, scripts/build-publications.py consumes that YAML to write
+Downstream, themes/hugo-azulprint/scripts/build-publications.py consumes that YAML to write
 Hugo content pages.
 
 Usage (run from the site root):
-    python scripts/fetch-publications.py --orcid 0000-0000-0000-0000
-    python scripts/fetch-publications.py --gs "https://scholar.google.com/citations?user=XXXX"
-    python scripts/fetch-publications.py --orcid <id> --out data/publications.yaml
-    python scripts/fetch-publications.py --orcid <id> --out data/publications.yaml --interactive
+    python themes/hugo-azulprint/scripts/fetch-publications.py --orcid 0000-0000-0000-0000
+    python themes/hugo-azulprint/scripts/fetch-publications.py --gs "https://scholar.google.com/citations?user=XXXX"
+    python themes/hugo-azulprint/scripts/fetch-publications.py --orcid <id> --out data/publications.yaml
+    python themes/hugo-azulprint/scripts/fetch-publications.py --orcid <id> --out data/publications.yaml --interactive
 
 With --out:
   * If the file does not exist, the YAML is written there.
@@ -39,16 +39,15 @@ from typing import Any, Iterable
 try:
     import yaml
 except ImportError:
-    sys.exit("PyYAML is required: pip install -r scripts/requirements.txt")
+    sys.exit("PyYAML is required: pip install -r themes/hugo-azulprint/scripts/requirements.txt")
 
 try:
     import requests
 except ImportError:
-    sys.exit("requests is required: pip install -r scripts/requirements.txt")
+    sys.exit("requests is required: pip install -r themes/hugo-azulprint/scripts/requirements.txt")
 
 
-SITE_ROOT = Path(__file__).resolve().parent.parent
-USER_AGENT = "hugo-azulprint/1.0 (mailto:contact@example.com)"
+from _azulprint import USER_AGENT
 
 ORCID_WORKS_URL = "https://pub.orcid.org/v3.0/{orcid}/works"
 CROSSREF_QUERY_URL = "https://api.crossref.org/works"
@@ -154,7 +153,7 @@ def fetch_gs_works(profile_url: str) -> list[tuple[str, str]]:
     try:
         from scholarly import scholarly
     except ImportError:
-        sys.exit("scholarly is required for --gs: pip install -r scripts/requirements.txt")
+        sys.exit("scholarly is required for --gs: pip install -r themes/hugo-azulprint/scripts/requirements.txt")
 
     user_id = parse_gs_user_id(profile_url)
     log(f"fetching Google Scholar profile {user_id}…")
