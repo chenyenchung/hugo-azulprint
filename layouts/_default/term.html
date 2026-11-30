@@ -9,6 +9,10 @@
 {{- with site.GetPage "awards" -}}
   {{- $awards = where .Pages "Params.tags" "intersect" (slice $tag) -}}
 {{- end -}}
+{{- $talks := false -}}
+{{- with site.GetPage "talks" -}}
+  {{- $talks = where .Pages "Params.tags" "intersect" (slice $tag) -}}
+{{- end -}}
 
 <section class="sec sec--term">
   <div class="sec-hd">
@@ -49,6 +53,17 @@
     <span class="rule"></span>
   </div>
   {{ partial "awards/timeline.html" (dict "pages" $awards) }}
+</section>
+{{ end }}
+
+{{ if $talks }}
+<section class="sec sec--talks-timeline">
+  <div class="sec-hd">
+    {{ if ne site.Params.sectionNumbers false }}<span class="num">§</span>{{ end }}
+    <span class="label">{{ partial "azulprint/t.html" "term_talks_label" }}</span>
+    <span class="rule"></span>
+  </div>
+  {{ partial "talks/timeline.html" (dict "pages" $talks) }}
 </section>
 {{ end }}
 {{ end }}

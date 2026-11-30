@@ -216,6 +216,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   font-weight: 400;
   max-width: 660px;
 }
+.hero .intro > p:not(:first-child) {
+  margin: -10px 0 20px;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+  max-width: 660px;
+  text-wrap: pretty;
+}
 .hero .intro em { font-style: italic; font-weight: 500; color: inherit; }
 
 .hero .tags { margin: 0 0 18px; display: flex; gap: 6px; flex-wrap: wrap; }
@@ -430,14 +439,14 @@ a.pub .ttl, .pub a.ttl { color: var(--ink); }
   color: var(--ink-dim); line-height: 1.5; text-wrap: pretty;
 }
 
-/* "all publications →" / "all awards →" / "more ways to reach me →" links */
-.pubs-more, .awards-more, .contact-more {
+/* "all publications →" / "all awards →" / "all talks →" / "more ways to reach me →" links */
+.pubs-more, .awards-more, .talks-more, .contact-more {
   margin: 14px 0 0; font-family: var(--sans); font-size: 12px;
   font-weight: 700; text-transform: uppercase; letter-spacing: .14em;
   text-align: right;
 }
-.pubs-more a, .awards-more a, .contact-more a { color: var(--accent-2); }
-.pubs-more a:hover, .awards-more a:hover, .contact-more a:hover { color: var(--ink); }
+.pubs-more a, .awards-more a, .talks-more a, .contact-more a { color: var(--accent-2); }
+.pubs-more a:hover, .awards-more a:hover, .talks-more a:hover, .contact-more a:hover { color: var(--ink); }
 
 /* ─── Publications timeline (/publications/) ─────────────── */
 .pubs-timeline { display: flex; flex-direction: column; gap: 32px; }
@@ -470,30 +479,36 @@ a.pub .ttl, .pub a.ttl { color: var(--ink); }
   .pubs-timeline .yr-group > .yr { padding-top: 0; border-top: 0; }
 }
 
-/* ─── Awards ─────────────────────────────────────────────── */
-.awards {
+/* ─── Awards & Talks ─────────────────────────────────────── */
+.awards, .talks {
   background: var(--paper); border: 1px solid var(--line);
   border-radius: 2px; padding: 4px 24px;
 }
-.award {
+.award, .talk {
   display: grid; grid-template-columns: 90px 1fr 110px;
   gap: 20px; align-items: baseline;
   padding: 18px 0; border-bottom: 1px solid var(--line-soft);
 }
-.award:last-child { border-bottom: 0; }
-.award .yr {
+.award:last-child, .talk:last-child { border-bottom: 0; }
+.award .yr, .talk .yr {
   font-family: var(--mono); font-variant-numeric: tabular-nums lining-nums;
   color: var(--ink-mute); font-size: 12px;
 }
-.award .ttl {
+.award .ttl, .talk .ttl {
+  display: block;
   font-weight: 700; font-size: 15.5px; line-height: 1.35;
   color: var(--ink); letter-spacing: -.005em;
 }
-.award .org {
+.talk a.ttl:hover { color: var(--accent-2); }
+.award .org, .talk .meta {
   font-family: var(--sans); font-size: 14px; font-weight: 400;
   color: var(--ink-dim); margin-top: 3px;
 }
-.award .kind {
+.award .desc, .talk .desc {
+  margin-top: 5px; font-family: var(--sans); font-size: 13px;
+  color: var(--ink-dim); line-height: 1.5; text-wrap: pretty;
+}
+.award .kind, .talk .kind {
   justify-self: end;
   font-family: var(--sans); font-size: 12px; font-weight: 700;
   text-transform: uppercase; letter-spacing: .1em;
@@ -501,32 +516,41 @@ a.pub .ttl, .pub a.ttl { color: var(--ink); }
   border: 1px solid var(--line); color: var(--ink-mute);
   white-space: nowrap; background: transparent;
 }
-.award .kind.kind--funding {
+.award .kind.kind--funding,
+.talk .kind.kind--invited,
+.talk .kind.kind--keynote {
   color: var(--accent-2); border-color: var(--accent);
   background: var(--accent-soft);
 }
 
-/* ─── Awards timeline (/awards/) ─────────────────────────── */
-.awards-timeline { display: flex; flex-direction: column; gap: 32px; }
-.awards-timeline .yr-group {
+/* ─── Awards & Talks timelines (/awards/, /talks/) ───────── */
+.awards-timeline, .talks-timeline { display: flex; flex-direction: column; gap: 32px; }
+.awards-timeline .yr-group,
+.talks-timeline .yr-group {
   display: grid; grid-template-columns: 80px 1fr; gap: 24px;
   align-items: start;
 }
-.awards-timeline .yr-group > .yr {
+.awards-timeline .yr-group > .yr,
+.talks-timeline .yr-group > .yr {
   font-family: var(--mono); font-size: 13px;
   font-variant-numeric: tabular-nums lining-nums;
   color: var(--accent-2); font-weight: 700;
   padding-top: 22px;
   border-top: 1px solid var(--line);
 }
-.awards-timeline .yr-group .award {
+.awards-timeline .yr-group .award,
+.talks-timeline .yr-group .talk {
   grid-template-columns: 1fr 110px;
 }
 @media (max-width: 880px) {
-  .awards-timeline .yr-group { grid-template-columns: 1fr; gap: 8px; }
-  .awards-timeline .yr-group > .yr { padding-top: 0; border-top: 0; }
-  .awards-timeline .yr-group .award { grid-template-columns: 1fr; }
-  .awards-timeline .yr-group .award .kind {
+  .awards-timeline .yr-group,
+  .talks-timeline .yr-group { grid-template-columns: 1fr; gap: 8px; }
+  .awards-timeline .yr-group > .yr,
+  .talks-timeline .yr-group > .yr { padding-top: 0; border-top: 0; }
+  .awards-timeline .yr-group .award,
+  .talks-timeline .yr-group .talk { grid-template-columns: 1fr; }
+  .awards-timeline .yr-group .award .kind,
+  .talks-timeline .yr-group .talk .kind {
     grid-column: 1; justify-self: start; margin-top: 4px;
   }
 }
@@ -574,12 +598,14 @@ a.pub .ttl, .pub a.ttl { color: var(--ink); }
   min-width: 0;
 }
 .contact-intro,
-.research-intro {
+.research-intro,
+.awards-intro,
+.talks-intro {
   font-family: var(--serif); font-size: 16px; line-height: 1.65;
   color: var(--ink); margin-bottom: 22px;
 }
-.contact-intro p, .research-intro p { margin: 0 0 0.8em; }
-.contact-intro p:last-child, .research-intro p:last-child { margin-bottom: 0; }
+.contact-intro p, .research-intro p, .awards-intro p, .talks-intro p { margin: 0 0 0.8em; }
+.contact-intro p:last-child, .research-intro p:last-child, .awards-intro p:last-child, .talks-intro p:last-child { margin-bottom: 0; }
 .contact .lbl {
   font-family: var(--sans); font-size: 12px; font-weight: 700;
   text-transform: uppercase; letter-spacing: .14em;
@@ -693,8 +719,8 @@ footer.site .made { font-family: var(--sans); font-size: inherit; }
   .grid2 { grid-template-columns: 1fr; }
   .about { grid-template-columns: 1fr; }
   .posts { grid-template-columns: 1fr; }
-  .award { grid-template-columns: 70px 1fr; }
-  .award .kind { grid-column: 2; justify-self: start; margin-top: 4px; }
+  .award, .talk { grid-template-columns: 70px 1fr; }
+  .award .kind, .talk .kind { grid-column: 2; justify-self: start; margin-top: 4px; }
   .post-list-item { grid-template-columns: 1fr; gap: 6px; }
   .skills .grp { grid-template-columns: 1fr; gap: 8px; }
 
@@ -730,13 +756,14 @@ footer.site .made { font-family: var(--sans); font-size: inherit; }
   .sec { margin-bottom: 56px; }
   .sec-hd { gap: 12px; margin-bottom: 22px; }
   .card, .contact .blk { padding: 20px 18px; }
-  .pub-list, .awards, .skills, .pubs-timeline .yr-group .pubs,
-  .awards-timeline .yr-group .awards { padding: 0 16px; }
+  .pub-list, .awards, .talks, .skills, .pubs-timeline .yr-group .pubs,
+  .awards-timeline .yr-group .awards,
+  .talks-timeline .yr-group .talks { padding: 0 16px; }
   .pub { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; }
   .pub .yr { padding-top: 0; }
   .pubs-row .stat { flex-basis: 100%; min-width: 0; }
   .stat.scholar { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .award { padding: 16px 0; gap: 16px; }
+  .award, .talk { padding: 16px 0; gap: 16px; }
   .contact .links { line-height: 2; }
   .post-single h1 { font-size: 26px; margin-bottom: 24px; }
   .post-single .body { font-size: 16px; }

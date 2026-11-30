@@ -10,6 +10,7 @@ section_about:           "About"
 section_research:        "Research interests"
 section_publications:    "Publications"
 section_awards:          "Awards & funding"
+section_talks:           "Talks"
 section_posts:           "Notes & writing"
 section_contact:         "Contact"
 section_skills:          "Methods & tools"
@@ -20,6 +21,7 @@ nav_research:            "Research"
 nav_skills:              "Skills"
 nav_publications:        "Publications"
 nav_awards:              "Awards"
+nav_talks:               "Talks"
 nav_posts:               "Notes"
 nav_contact:             "Contact"
 nav_menu_label:          "Menu"                 # screen-reader label of the mobile menu button
@@ -32,12 +34,21 @@ hero_cv_link:            "cv.pdf"
 # Homepage "see everything" links (the template adds the " →")
 pubs_see_all:            "all publications"
 awards_see_all:          "all awards"
+talks_see_all:           "all talks"
 contact_see_all:         "more ways to reach me"   # a contact page's `moreLabel` overrides it
 posts_read_more:         "read →"
 
 # Award chips: award_category_<category>. Categories without a key show as written.
 award_category_award:    "award"
 award_category_funding:  "funding"
+
+# Talk chips: talk_category_<category>. Categories without a key show as written.
+talk_category_talk:      "talk"
+talk_category_invited:   "invited"
+talk_category_keynote:   "keynote"
+talk_category_selected:  "selected"
+talk_category_oral:      "oral"
+talk_category_poster:    "poster"
 
 # Contact
 contact_email_label:     "Email"
@@ -46,6 +57,7 @@ contact_email_label:     "Email"
 term_posts_label:        "Posts"
 term_publications_label: "Publications"
 term_awards_label:       "Awards"
+term_talks_label:        "Talks"
 
 # Footer
 footer_last_updated:     "last updated · {{ . }}"

@@ -1,0 +1,54 @@
+{{- /*
+  Talks content adapter (Hugo >= 0.126).
+
+  Turns each entry of the site's data/talks.yaml into a page in the
+  `talks` section at build time, so there is no script to run and nothing
+  generated to commit. Pages are `render: never` / `list: local`: they feed
+  the homepage section, /talks/, and tag pages, but emit no HTML of their own.
+
+  Entry keys: title (required), year (required), venue (or event), location,
+  category ("invited" | "keynote" | "selected" | "oral" | "poster" | "talk"),
+  url, featured, alt_text, tags.
+
+  Sites without data/talks.yaml get no talk pages. To customize, copy this
+  file to content/talks/_content.gotmpl in your site (yours wins).
+*/ -}}
+{{- with hugo.Data.talks -}}
+  {{- if not (reflect.IsSlice .) -}}
+    {{- errorf "hugo-azulprint: data/talks.yaml must be a list of entries" -}}
+  {{- end -}}
+  {{- range $i, $e := . -}}
+    {{- $title := trim (string ($e.title | default "")) " " -}}
+    {{- if not $title -}}
+      {{- errorf "hugo-azulprint: data/talks.yaml entry #%d has no title: %v" (add $i 1) $e -}}
+    {{- end -}}
+    {{- if not $e.year -}}
+      {{- errorf "hugo-azulprint: data/talks.yaml entry %q has no year" $title -}}
+    {{- end -}}
+
+    {{- $venue := $e.venue | default $e.event -}}
+    {{- $params := dict
+        "year"     $e.year
+        "featured" (eq $e.featured true)
+        "venue"    $venue
+        "location" $e.location
+        "category" $e.category
+        "url"      $e.url
+        "alt_text" $e.alt_text -}}
+    {{- with $e.tags -}}
+      {{- $params = merge $params (dict "tags" (cond (reflect.IsSlice .) . (slice .))) -}}
+    {{- end -}}
+
+    {{- $page := dict
+        "kind"   "page"
+        "path"   (printf "%v-%s-%d" $e.year (anchorize $title) $i)
+        "title"  $title
+        "params" $params
+        "build"  (dict "render" "never" "list" "local") -}}
+    {{- /* Chronological sort key: first four-digit run in `year`. */ -}}
+    {{- with findRE `\d{4}` (string $e.year) 1 -}}
+      {{- $page = merge $page (dict "dates" (dict "date" (time.AsTime (printf "%s-01-01" (index . 0))))) -}}
+    {{- end -}}
+    {{- $.AddPage $page -}}
+  {{- end -}}
+{{- end -}}

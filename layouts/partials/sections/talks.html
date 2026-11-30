@@ -1,0 +1,38 @@
+{{- $site := .Site -}}
+{{- $cfg := $site.Params.talks | default dict -}}
+{{- $k := $cfg.featuredCount | default 3 -}}
+{{- $section := $site.GetPage "talks" -}}
+{{- $featured := slice -}}
+{{- with $section -}}
+  {{- $featured = where .Pages "Params.featured" true -}}
+  {{- $featured = $featured.ByDate.Reverse | first $k -}}
+{{- end -}}
+{{- if $featured -}}
+<section class="sec sec--talks" id="{{ .id | default "talks" }}">
+  {{ partial "sections/_header.html" . }}
+  {{ with $section }}{{ with .Content }}<div class="talks-intro">{{ . }}</div>{{ end }}{{ end }}
+  <div class="talks">
+    {{ range $featured }}
+      {{- $t := .Params -}}
+      {{- $meta := slice -}}
+      {{- with $t.venue -}}{{- $meta = $meta | append . -}}{{- end -}}
+      {{- with $t.location -}}{{- $meta = $meta | append . -}}{{- end -}}
+      <div class="talk{{ if $t.featured }} talk--featured{{ end }}">
+        <div class="yr">{{ $t.year }}</div>
+        <div>
+          {{- if $t.url -}}
+            <a class="ttl" href="{{ $t.url }}"{{ partial "azulprint/link-attrs.html" (dict "url" $t.url) }}>{{ .Title }}</a>
+          {{- else -}}
+            <div class="ttl">{{ .Title }}</div>
+          {{- end -}}
+          {{ with $meta }}<div class="meta">{{ delimit . " · " }}</div>{{ end }}
+          {{ with $t.alt_text }}<div class="desc">{{ . }}</div>{{ end }}
+        </div>
+        {{- $cat := $t.category | default "talk" -}}
+        <span class="kind kind--{{ $cat }}">{{ (partial "azulprint/t.html" (printf "talk_category_%s" $cat)) | default $cat }}</span>
+      </div>
+    {{ end }}
+  </div>
+  <p class="talks-more"><a href="{{ $section.RelPermalink }}">{{ partial "azulprint/t.html" "talks_see_all" }} →</a></p>
+</section>
+{{- end -}}

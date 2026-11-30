@@ -3,8 +3,8 @@
 `azulprint` is a quietly icy theme for academic profile sites built with Hugo.
 
 Homepage is composed from **section archetypes** — reusable kinds you can
-reorder, toggle, or extend without forking the theme. Eight archetypes ship
-out of the box (hero, about, research, skills, publications, awards, posts, contact);
+reorder, toggle, or extend without forking the theme. Nine archetypes ship
+out of the box (hero, about, research, skills, publications, awards, talks, posts, contact);
 add your own by dropping a partial under `layouts/partials/sections/<kind>.html`.
 
 The `exampleSite/` is populated as [Barbara McClintock's personal site](https://chenyenchung.github.io/hugo-azulprint/)
@@ -60,6 +60,7 @@ template syntax. Prose sections (about, post bodies) live in Markdown body.
 | Skills       | `content/skills.md` front matter (list of `groups`, each `{ label, items }`); opt in with `{ kind: skills, page: "skills" }` |
 | Publications | `data/publications.yaml` (DOI list) → per-DOI pages via the theme's `scripts/build-publications.py` |
 | Awards       | `data/awards.yaml` (entry list) — read directly at build time, no script |
+| Talks        | `data/talks.yaml` (entry list) — read directly at build time, no script |
 | Posts        | `content/posts/*.md`                       |
 | Contact      | `content/contact.md` front matter (list of `links`); email from `data/profile.yaml` |
 
@@ -274,6 +275,29 @@ to commit. The `category` field drives chip styling on cards.
 ```yaml
 params:
   awards:
+    featuredCount: 3                 # top-k newest featured shown on homepage
+```
+
+## Talks
+
+`data/talks.yaml` is a flat entry list read at build time by the theme's
+content adapter (`content/talks/_content.gotmpl`), mirroring awards:
+
+```yaml
+- title:    "Controlling elements in maize"           # required
+  year:     1951                                      # required
+  venue:    "Cold Spring Harbor Symposium"            # optional (`event` also accepted)
+  location: "Cold Spring Harbor, NY"                  # optional
+  category: "invited"                                 # invited | keynote | selected | oral | poster | talk
+  url:      "https://example.org/slides"              # optional
+  featured: true                                      # homepage eligibility
+  alt_text: "…"                                       # optional one-line note
+  tags:     [transposable-elements]                   # optional; lists it on /tags/<tag>/
+```
+
+```yaml
+params:
+  talks:
     featuredCount: 3                 # top-k newest featured shown on homepage
 ```
 

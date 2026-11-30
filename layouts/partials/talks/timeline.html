@@ -1,0 +1,34 @@
+{{- /*
+  Talks timeline used by /talks/ and by tag pages.
+  Accepts:
+    pages — slice of talk pages; sorted by date desc here.
+*/ -}}
+{{- $pages := .pages.ByDate.Reverse -}}
+<div class="talks-timeline">
+  {{ range ($pages.GroupByDate "2006") }}
+    <div class="yr-group">
+      <div class="yr">{{ .Key }}</div>
+      <div class="talks">
+        {{ range .Pages }}
+          {{- $t := .Params -}}
+          {{- $meta := slice -}}
+          {{- with $t.venue -}}{{- $meta = $meta | append . -}}{{- end -}}
+          {{- with $t.location -}}{{- $meta = $meta | append . -}}{{- end -}}
+          <div class="talk{{ if $t.featured }} talk--featured{{ end }}">
+            <div>
+              {{- if $t.url -}}
+                <a class="ttl" href="{{ $t.url }}"{{ partial "azulprint/link-attrs.html" (dict "url" $t.url) }}>{{ .Title }}</a>
+              {{- else -}}
+                <div class="ttl">{{ .Title }}</div>
+              {{- end -}}
+              {{ with $meta }}<div class="meta">{{ delimit . " · " }}</div>{{ end }}
+              {{ with $t.alt_text }}<div class="desc">{{ . }}</div>{{ end }}
+            </div>
+            {{- $cat := $t.category | default "talk" -}}
+            <span class="kind kind--{{ $cat }}">{{ (partial "azulprint/t.html" (printf "talk_category_%s" $cat)) | default $cat }}</span>
+          </div>
+        {{ end }}
+      </div>
+    </div>
+  {{ end }}
+</div>
